@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Premium Bathroom & Kitchen Fitting | London</title>
+  <meta name="description" content="London's premier bathroom and kitchen fitting specialists. Award-winning craftsmanship, transforming spaces since 2009." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <style>
+    /* ─── RESET & VARIABLES ─────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg:        #080808;
+      --bg2:       #111111;
+      --bg3:       #181818;
+      --gold:      #c9a96e;
+      --gold-lt:   #e8d5b0;
+      --gold-dk:   #8a6e40;
+      --cream:     #f5f0e8;
+      --muted:     #6a6a6a;
+      --muted2:    #9a9090;
+      --border:    rgba(201,169,110,0.18);
+      --font-disp: 'Cormorant Garamond', serif;
+      --font-head: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+      --ease:      cubic-bezier(0.76, 0, 0.24, 1);
+      --ease2:     cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--gold); color: var(--bg); }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+
+    /* ─── PRELOADER ─────────────────────────────────────────────── */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9000;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .preloader-logo {
+      font-family: var(--font-disp);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: var(--cream);
+      overflow: hidden;
+    }
+    .preloader-logo span { display: inline-block; }
+    .preloader-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      animation: linePulse 1.5s ease infinite;
+    }
+    .preloader-count {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+    }
+    @keyframes linePulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ─── NOISE OVERLAY ─────────────────────────────────────────── */
+    .noise {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ─── NAVIGATION ────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 2rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: padding 0.5s var(--ease), background 0.5s var(--ease), border-bottom 0.5s;
+    }
+    nav.scrolled {
+      padding: 1.2rem 4rem;
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-disp);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+    }
+    .nav-logo em { font-style: italic; color: var(--gold); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s var(--ease);
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 0.65rem 1.6rem;
+      border: 1px solid var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: all 0.4s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-cta::before {
+      content: ''; position: absolute;
+      inset: 0; background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease);
+    }
+    .nav-cta:hover { color: var(--bg); }
+    .nav-cta:hover::before { transform: translateX(0); }
+    .nav-cta span { position: relative; z-index: 1; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      width: 28px; cursor: none;
+    }
+    .hamburger span {
+      display: block; height: 1px;
+      background: var(--cream);
+      transition: all 0.4s var(--ease);
+    }
+
+    /* ─── MOBILE NAV ────────────────────────────────────────────── */
+    .mobile-nav {
+      position: fixed; inset: 0; z-index: 99;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2rem;
+      opacity: 0; pointer-events: none;
+      transform: translateY(-20px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .mobile-nav.open { opacity: 1; pointer-events: all; transform: none; }
+    .mobile-nav a {
+      font-family: var(--font-disp);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      transition: color 0.3s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-nav-line {
+      width: 40px; height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── SECTION UTILITY ───────────────────────────────────────── */
+    section { position: relative; overflow: hidden; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 4rem; }
+    .section-label {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.65rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+    .gold-line {
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+    .reveal { opacity: 0; transform: translateY(40px); }
+    .reveal-left { opacity: 0; transform: translateX(-50px); }
+    .reveal-right { opacity: 0; transform: translateX(50px); }
+    .split-line { overflow: hidden; }
+    .split-line span { display: block; }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    #hero {
+      height: 100vh; min-height: 700px;
+      position: relative;
+      display: flex; align-items: flex-end;
+      padding-bottom: 8vh;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1920&q=85&fit=crop');
+      background-size: cover; background-position: center;
+      transform-origin: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,8,8,0.3) 0%,
+        rgba(8,8,8,0.2) 40%,
+        rgba(8,8,8,0.85) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      width: 100%;
+    }
+    .hero-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-kicker::before {
+      content: ''; display: block;
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--font-disp);
+      font-size: clamp(3.5rem, 7.5vw, 8rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+      max-width: 900px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+    .hero-subtitle {
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      color: var(--muted2);
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 2rem;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 1rem 2.2rem;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.4s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: var(--cream);
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease);
+    }
+    .btn-primary:hover { color: var(--bg); }
+    .btn-primary:hover::after { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary .arrow { position: relative; z-index: 1; transition: transform 0.3s var(--ease); }
+    .btn-primary:hover .arrow { transform: translateX(4px); }
+    .btn-ghost {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      display: flex; align-items: center; gap: 0.6rem;
+      transition: color 0.3s;
+    }
+    .btn-ghost .play-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem;
+      transition: all 0.4s var(--ease);
+    }
+    .btn-ghost:hover { color: var(--cream); }
+    .btn-ghost:hover .play-icon { border-color: var(--gold); background: rgba(201,169,110,0.1); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; right: 4rem;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0.5rem;
+      z-index: 2;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollDown 2s ease infinite;
+    }
+    @keyframes scrollDown {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── MARQUEE ───────────────────────────────────────────────── */
+    .marquee-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 0;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+    .marquee-track {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 2.5rem;
+      padding: 0 2.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .marquee-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────── */
+    #about {
+      padding: 10rem 0;
+      background: var(--bg);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: brightness(0.9);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -3rem; right: -3rem;
+      width: 55%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border: 4px solid var(--bg);
+      filter: brightness(0.9);
+    }
+    .about-badge {
+      position: absolute;
+      top: 2rem; left: -2rem;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: var(--bg2);
+      z-index: 2;
+    }
+    .about-badge strong {
+      font-family: var(--font-disp);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about-badge small {
+      font-size: 0.5rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+    .about-text h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .about-text h2 em { font-style: italic; color: var(--gold); }
+    .about-text p {
+      color: var(--muted2);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+      max-width: 480px;
+    }
+    .about-divider {
+      width: 40px; height: 1px;
+      background: var(--gold);
+      margin: 2rem 0;
+    }
+    .about-credentials {
+      display: flex; gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+    .cred-item small {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .cred-item strong {
+      font-family: var(--font-disp);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--cream);
+    }
+
+    /* ─── SERVICES ──────────────────────────────────────────────── */
+    #services {
+      padding: 10rem 0;
+      background: var(--bg2);
+    }
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 5rem;
+    }
+    .services-header h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .services-header h2 em { font-style: italic; color: var(--gold); }
+    .services-header p {
+      max-width: 320px;
+      color: var(--muted2);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+    .service-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .service-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease);
+      filter: brightness(0.6);
+    }
+    .service-card:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.45);
+    }
+    .service-card-body {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+    }
+    .service-num {
+      font-family: var(--font-disp);
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.75rem;
+      opacity: 0.7;
+    }
+    .service-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+    .service-reveal {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.6s var(--ease), opacity 0.5s;
+      opacity: 0;
+    }
+    .service-card:hover .service-reveal { max-height: 200px; opacity: 1; }
+    .service-reveal p {
+      font-size: 0.85rem;
+      color: var(--muted2);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .service-link {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .service-link::after {
+      content: '→';
+      transition: transform 0.3s;
+    }
+    .service-card:hover .service-link::after { transform: translateX(4px); }
+
+    /* ─── BEFORE AFTER ──────────────────────────────────────────── */
+    #before-after {
+      padding: 10rem 0;
+      background: var(--bg);
+    }
+    .ba-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    .ba-header h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    .ba-header h2 em { font-style: italic; color: var(--gold); }
+    .ba-header p { color: var(--muted2); font-size: 0.9rem; }
+    .ba-slider {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      user-select: none;
+      border: 1px solid var(--border);
+    }
+    .ba-container {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    .ba-before, .ba-after {
+      position: absolute; inset: 0;
+    }
+    .ba-before img, .ba-after img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .ba-after { clip-path: inset(0 50% 0 0); }
+    .ba-handle {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      background: var(--gold);
+      cursor: ew-resize;
+      z-index: 5;
+    }
+    .ba-handle-circle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--bg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 0 0 4px rgba(201,169,110,0.25);
+      transition: box-shadow 0.3s;
+    }
+    .ba-handle:hover .ba-handle-circle,
+    .ba-handle.dragging .ba-handle-circle {
+      box-shadow: 0 0 0 8px rgba(201,169,110,0.2);
+    }
+    .ba-labels {
+      display: flex; justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: var(--bg2);
+    }
+    .ba-labels span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ba-labels span b { color: var(--gold); font-weight: 500; }
+
+    /* ─── STATS ─────────────────────────────────────────────────── */
+    #stats {
+      padding: 8rem 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: 3rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-disp);
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .stat-suffix {
+      font-family: var(--font-disp);
+      font-size: 2rem;
+      color: var(--gold-dk);
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ─── GALLERY ───────────────────────────────────────────────── */
+    #gallery {
+      padding: 10rem 0;
+      background: var(--bg);
+    }
+    .gallery-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+    }
+    .gallery-header h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+    }
+    .gallery-header h2 em { font-style: italic; color: var(--gold); }
+    .gallery-filters {
+      display: flex; gap: 1.5rem;
+    }
+    .gallery-filter {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.5rem 1.2rem;
+      border: 1px solid transparent;
+      transition: all 0.3s;
+    }
+    .gallery-filter.active, .gallery-filter:hover {
+      color: var(--gold);
+      border-color: var(--border);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .gallery-item:nth-child(2) { grid-column: span 4; }
+    .gallery-item:nth-child(3) { grid-column: span 3; }
+    .gallery-item:nth-child(4) { grid-column: span 4; }
+    .gallery-item:nth-child(5) { grid-column: span 3; }
+    .gallery-item:nth-child(6) { grid-column: span 5; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      min-height: 220px;
+      transition: transform 0.7s var(--ease), filter 0.5s;
+      filter: brightness(0.85);
+    }
+    .gallery-item:hover img { transform: scale(1.06); filter: brightness(0.7); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-zoom {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      transform: scale(0.7);
+      transition: transform 0.4s var(--ease2);
+    }
+    .gallery-item:hover .gallery-zoom { transform: scale(1); }
+
+    /* ─── LIGHTBOX ──────────────────────────────────────────────── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(5,5,5,0.97);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: 90vw; max-height: 90vh;
+      object-fit: contain;
+      transform: scale(0.9);
+      transition: transform 0.4s var(--ease2);
+    }
+    .lightbox.open img { transform: scale(1); }
+    .lightbox-close {
+      position: absolute; top: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted2);
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      cursor: none;
+    }
+    .lightbox-close:hover { border-color: var(--gold); color: var(--gold); }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted2);
+      font-size: 1rem;
+      transition: all 0.3s;
+      cursor: none;
+    }
+    .lightbox-prev { left: 2rem; }
+    .lightbox-next { right: 2rem; }
+    .lightbox-nav:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────── */
+    #testimonials {
+      padding: 10rem 0;
+      background: var(--bg2);
+      position: relative;
+    }
+    .testimonials-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .testimonials-inner .section-label {
+      justify-content: center;
+    }
+    .testimonials-inner .section-label::before { display: none; }
+    .testimonials-inner .section-label::after {
+      content: ''; display: block;
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+    .testi-quote {
+      font-family: var(--font-disp);
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--cream);
+      margin: 2rem 0 2.5rem;
+      position: relative;
+    }
+    .testi-quote::before {
+      content: '\201C';
+      font-size: 6rem;
+      color: rgba(201,169,110,0.15);
+      position: absolute;
+      top: -2rem; left: -1rem;
+      line-height: 1;
+      font-family: var(--font-disp);
+    }
+    .testi-author {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .testi-location {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .testi-stars {
+      display: flex; justify-content: center; gap: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .testi-stars span { color: var(--gold); font-size: 0.75rem; }
+    .testi-nav {
+      display: flex; justify-content: center;
+      gap: 0.5rem; margin-top: 3rem;
+    }
+    .testi-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+    .testi-dot.active {
+      background: var(--gold);
+      width: 24px;
+      border-radius: 3px;
+    }
+    .testi-arrows {
+      display: flex; justify-content: center;
+      gap: 1rem; margin-top: 2rem;
+    }
+    .testi-arrow {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted2);
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .testi-arrow:hover { border-color: var(--gold); color: var(--gold); }
+    .testi-slide { display: none; }
+    .testi-slide.active { display: block; }
+
+    /* ─── PROCESS ───────────────────────────────────────────────── */
+    #process {
+      padding: 6rem 0;
+      background: var(--bg);
+    }
+    .process-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .process-header h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      margin-top: 0.75rem;
+    }
+    .process-header h2 em { font-style: italic; color: var(--gold); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 1.35rem; left: 12%;
+      right: 12%;
+      height: 1px;
+      background: var(--border);
+    }
+    .step {
+      padding: 0 1.75rem;
+      text-align: center;
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-disp);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 auto 1.5rem;
+      background: var(--bg);
+      position: relative; z-index: 1;
+      letter-spacing: 0.05em;
+    }
+    .step h3 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+    .step p {
+      font-size: 0.82rem;
+      color: var(--muted2);
+      line-height: 1.7;
+    }
+
+    /* ─── CONTACT ───────────────────────────────────────────────── */
+    #contact {
+      padding: 10rem 0;
+      background: var(--bg2);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: start;
+    }
+    .contact-left h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .contact-left h2 em { font-style: italic; color: var(--gold); }
+    .contact-left p {
+      color: var(--muted2);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      max-width: 400px;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-detail-text small {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .contact-detail-text span {
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { position: relative; }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 300;
+      padding: 1.1rem 1.2rem;
+      outline: none;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus { border-color: var(--gold); }
+    .form-field select { cursor: none; }
+    .form-field select option { background: var(--bg2); }
+    .form-field textarea { resize: none; height: 120px; }
+    .form-field label {
+      position: absolute;
+      left: 1.2rem; top: 1.1rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      transition: all 0.3s var(--ease);
+    }
+    .form-field input:focus ~ label,
+    .form-field input:not(:placeholder-shown) ~ label,
+    .form-field textarea:focus ~ label,
+    .form-field textarea:not(:placeholder-shown) ~ label {
+      top: -0.5rem;
+      left: 0.8rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--bg2);
+      padding: 0 0.3rem;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: transparent; }
+    .form-submit {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 1.1rem 2.5rem;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.4s var(--ease);
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body);
+    }
+    .form-submit::after {
+      content: ''; position: absolute; inset: 0;
+      background: var(--cream);
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease);
+    }
+    .form-submit:hover { color: var(--bg); }
+    .form-submit:hover::after { transform: translateX(0); }
+    .form-submit span { position: relative; z-index: 1; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      padding: 6rem 0 4rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+    }
+    .footer-brand .nav-logo {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--muted2);
+      line-height: 1.8;
+      max-width: 280px;
+      margin-bottom: 2rem;
+    }
+    .social-links {
+      display: flex; gap: 0.75rem;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: var(--muted2);
+      transition: all 0.3s;
+    }
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-col ul a {
+      font-size: 0.85rem;
+      color: var(--muted2);
+      transition: color 0.3s;
+    }
+    .footer-col ul a:hover { color: var(--cream); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .footer-bottom p a { color: var(--gold-dk); }
+
+    /* ─── TRUST BAR ─────────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+    }
+    .trust-items {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .trust-item svg {
+      width: 16px; height: 16px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.5;
+    }
+
+    /* ─── COOKIE NOTICE ─────────────────────────────────────────── */
+    .cookie-bar {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 1.5rem;
+      z-index: 200;
+      max-width: 600px; width: 90%;
+      font-size: 0.75rem;
+      color: var(--muted2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
+    .cookie-bar.show { opacity: 1; pointer-events: all; }
+    .cookie-bar p { flex: 1; line-height: 1.5; }
+    .cookie-bar button {
+      padding: 0.5rem 1.2rem;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .container { padding: 0 2.5rem; }
+      nav { padding: 1.5rem 2.5rem; }
+      nav.scrolled { padding: 1.1rem 2.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 5rem; }
+      .about-img-wrap { max-width: 600px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid .service-card:nth-child(3) { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item { border-bottom: 1px solid var(--border); }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+      .gallery-grid { grid-template-columns: repeat(6, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 6; grid-row: span 1; }
+      .gallery-item:nth-child(2) { grid-column: span 3; }
+      .gallery-item:nth-child(3) { grid-column: span 3; }
+      .gallery-item:nth-child(4) { grid-column: span 2; }
+      .gallery-item:nth-child(5) { grid-column: span 2; }
+      .gallery-item:nth-child(6) { grid-column: span 2; }
+      .process-steps { grid-template-columns: repeat(4, 1fr); }
+      .step { padding: 0 1rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 1.5rem; }
+      nav { padding: 1.2rem 1.5rem; }
+      nav.scrolled { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+      #hero { padding-bottom: 6vh; }
+      .hero-title { font-size: clamp(2.8rem, 10vw, 5rem); }
+      .hero-scroll { right: 1.5rem; }
+
+      .about-credentials { flex-direction: column; gap: 1.5rem; }
+      .about-img-accent { display: none; }
+      .about-badge { display: none; }
+
+      .services-header { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-grid .service-card:nth-child(3) { display: block; }
+      .service-card { aspect-ratio: 4/3; }
+      .service-reveal { max-height: 200px; opacity: 1; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .gallery-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .gallery-filters { overflow-x: auto; white-space: nowrap; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+
+      .process-steps { grid-template-columns: 1fr; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-top { padding: 4rem 0 3rem; }
+
+      .trust-items { flex-direction: column; gap: 1.5rem; }
+
+      section { padding: 6rem 0 !important; }
+      #hero { padding-bottom: 4vh !important; }
+      #stats { padding: 5rem 0 !important; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: clamp(2.2rem, 12vw, 4rem); }
+      .hero-actions { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+      .ba-labels { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Noise Overlay -->
+  <div class="noise"></div>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-logo">
+      <span>M E R I D I A N</span>
+    </div>
+    <div class="preloader-line"></div>
+    <div class="preloader-count" id="preloaderCount">0%</div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="closeMobileNav()">About</a>
+    <div class="mobile-nav-line"></div>
+    <a href="#services" onclick="closeMobileNav()">Services</a>
+    <div class="mobile-nav-line"></div>
+    <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+    <div class="mobile-nav-line"></div>
+    <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+    <div class="mobile-nav-line"></div>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">M E R I D I A N <em>&</em></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#process">Process</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta nav-cta-desktop"><span>Get a Quote</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-kicker" id="heroKicker">London's Premier Fitters — Est. 2009</p>
+      <h1 class="hero-title" id="heroTitle">
+        Where Every<br>Space Becomes<br><em>Extraordinary</em>
+      </h1>
+      <p class="hero-subtitle" id="heroSub">Premium bathroom and kitchen fitting, built to the highest standard. Every detail, every finish — precisely yours.</p>
+      <div class="hero-actions" id="heroActions">
+        <a href="#contact" class="btn-primary">
+          <span>Request a Consultation</span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="#gallery" class="btn-ghost">
+          <span class="play-icon">▶</span>
+          View Our Work
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Premium Bathroom Fitting</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Bespoke Kitchen Installation</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Tiling &amp; Wet Rooms</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Full Project Management</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Fully Insured &amp; Guaranteed</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>London &amp; Home Counties</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Premium Bathroom Fitting</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Bespoke Kitchen Installation</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Tiling &amp; Wet Rooms</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Full Project Management</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>Fully Insured &amp; Guaranteed</span></div>
+      <div class="marquee-item"><span class="marquee-dot"></span><span>London &amp; Home Counties</span></div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal-left">
+          <img class="about-img-main"
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=85&fit=crop"
+            alt="Luxury bathroom" loading="lazy" />
+          <img class="about-img-accent"
+            src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=85&fit=crop"
+            alt="Kitchen detail" loading="lazy" />
+          <div class="about-badge">
+            <strong>15+</strong>
+            <small>Years<br>in Trade</small>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-label reveal">Our Story</div>
+          <h2 class="reveal">Craftsmanship You Can<br><em>Feel</em> in Every Finish</h2>
+          <div class="about-divider reveal"></div>
+          <p class="reveal">We are a small, elite team of specialist fitters based in London — passionate about creating spaces that inspire. No subcontractors, no shortcuts. Just our own hands, our own standards.</p>
+          <p class="reveal">Every project we take on receives our full attention. From the first consultation to the final seal, we manage every detail so you don't have to.</p>
+          <div class="about-credentials reveal">
+            <div class="cred-item">
+              <small>Certification</small>
+              <strong>City &amp; Guilds</strong>
+            </div>
+            <div class="cred-item">
+              <small>Registered</small>
+              <strong>Gas Safe</strong>
+            </div>
+            <div class="cred-item">
+              <small>Member</small>
+              <strong>NKBA</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <div class="section-label reveal">What We Do</div>
+          <h2 class="reveal">Our <em>Specialisms</em></h2>
+        </div>
+        <p class="reveal">Hand-selected materials, meticulous installation, and a finish that speaks for itself.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80&fit=crop" alt="Bathroom" loading="lazy" />
+          <div class="service-card-body">
+            <div class="service-num">01</div>
+            <h3>Bathroom Fitting</h3>
+            <div class="service-reveal">
+              <p>Full bathroom design and installation — from layout planning to the final tile. We work with all leading brands and supply or fit to your specification.</p>
+              <span class="service-link">Explore</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80&fit=crop" alt="Kitchen" loading="lazy" />
+          <div class="service-card-body">
+            <div class="service-num">02</div>
+            <h3>Kitchen Installation</h3>
+            <div class="service-reveal">
+              <p>Complete kitchen fitting including units, worktops, appliances, and plumbing. Flat-pack to full bespoke — we handle it all.</p>
+              <span class="service-link">Explore</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80&fit=crop" alt="Wet room" loading="lazy" />
+          <div class="service-card-body">
+            <div class="service-num">03</div>
+            <h3>Wet Rooms &amp; Tiling</h3>
+            <div class="service-reveal">
+              <p>Bespoke wet rooms and premium tiling throughout. Tanking systems, underfloor heating, and large-format tile expertise.</p>
+              <span class="service-link">Explore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before After -->
+  <section id="before-after">
+    <div class="container">
+      <div class="ba-header">
+        <div class="section-label reveal" style="justify-content:center"><span>Real Transformations</span></div>
+        <h2 class="reveal">See the <em>Difference</em></h2>
+        <p class="reveal" style="color:var(--muted2);font-size:.9rem;margin-top:.75rem">Drag the slider to reveal the transformation</p>
+      </div>
+      <div class="ba-slider reveal" id="baSlider">
+        <div class="ba-container" id="baContainer">
+          <div class="ba-before">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80&fit=crop" alt="Before" loading="lazy" />
+          </div>
+          <div class="ba-after" id="baAfter">
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1200&q=80&fit=crop" alt="After" loading="lazy" />
+          </div>
+          <div class="ba-handle" id="baHandle">
+            <div class="ba-handle-circle">⟺</div>
+          </div>
+        </div>
+        <div class="ba-labels">
+          <span><b>Before</b> — Original State</span>
+          <span><b>After</b> — Meridian Transformation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-num" data-target="320">0</span>
+          <div class="stat-label">Completed<br>Projects</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="15">0</span>
+          <div class="stat-label">Years of<br>Experience</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="99">0<span class="stat-suffix">%</span></span>
+          <div class="stat-label">Client<br>Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num"><span class="count-num" data-target="5">0</span><span class="stat-suffix">★</span></span>
+          <div class="stat-label">Average<br>Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <div>
+          <div class="section-label reveal">Portfolio</div>
+          <h2 class="reveal">Our <em>Work</em></h2>
+        </div>
+        <div class="gallery-filters">
+          <button class="gallery-filter active" data-filter="all">All</button>
+          <button class="gallery-filter" data-filter="bathroom">Bathrooms</button>
+          <button class="gallery-filter" data-filter="kitchen">Kitchens</button>
+          <button class="gallery-filter" data-filter="wetroom">Wet Rooms</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-category="bathroom">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=80&fit=crop" alt="Bathroom project" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-zoom">+</div></div>
+        </div>
+        <div class="gallery-item" data-category="kitchen">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80&fit=crop" alt="Kitchen project" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-zoom">+</div></div>
+        </div>
+        <div class="gallery-item" data-category="bathroom">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=700&q=80&fit=crop" alt="Bathroom project" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-zoom">+</div></div>
+        </div>
+        <div class="gallery-item" data-category="kitchen">
+          <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=700&q=80&fit=crop" alt="Kitchen detail" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-zoom">+</div></div>
+        </div>
+        <div class="gallery-item" data-category="wetroom">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700&q=80&fit=crop" alt="Wet room" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-zoom">+</div></div>
+        </div>
+        <div class="gallery-item" data-category="bathroom">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=80&fit=crop" alt="Bathroom suite" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-zoom">+</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">←</button>
+    <img src="" alt="" id="lightboxImg" />
+    <button class="lightbox-nav lightbox-next" id="lightboxNext">→</button>
+  </div>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testimonials-inner">
+        <div class="section-label" style="justify-content:center">
+          <span>What Clients Say</span>
+        </div>
+        <div id="testiWrapper">
+          <div class="testi-slide active">
+            <div class="testi-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="testi-quote">Meridian transformed our dated bathroom into something truly spectacular. The level of finish is beyond anything we expected. Not a single detail was overlooked — they are simply in a different league.</p>
+            <div class="testi-author">Sarah &amp; James Whitmore</div>
+            <div class="testi-location">Fulham, London</div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="testi-quote">Our kitchen had been a source of embarrassment for years. Now it's the first thing we show guests. The fitting quality is impeccable and the team were professional, clean, and punctual throughout.</p>
+            <div class="testi-author">Michael Chen</div>
+            <div class="testi-location">Canary Wharf, London</div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="testi-quote">I've used many tradespeople over the years. Meridian are genuinely different. Their attention to detail, communication, and the quality of the final result set them apart entirely. Worth every penny.</p>
+            <div class="testi-author">Rebecca Ellison</div>
+            <div class="testi-location">Kensington, London</div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="testi-quote">We had our entire master en-suite designed and installed by Meridian. From the initial consultation to the day they handed over the keys — absolutely faultless. Stunning result.</p>
+            <div class="testi-author">David &amp; Anna Forsyth</div>
+            <div class="testi-location">Richmond, London</div>
+          </div>
+        </div>
+        <div class="testi-nav" id="testiDots"></div>
+        <div class="testi-arrows">
+          <button class="testi-arrow" id="testiPrev">←</button>
+          <button class="testi-arrow" id="testiNext">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <div class="process-header">
+        <div class="section-label reveal" style="justify-content:center">How It Works</div>
+        <h2 class="reveal">A Seamless <em>Journey</em></h2>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">I</div>
+          <h3>Consultation</h3>
+          <p>We visit your property, listen to your vision, and advise on materials, layout, and budget with no pressure and no obligation.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">II</div>
+          <h3>Design &amp; Quote</h3>
+          <p>A detailed, fixed-price quote with a full breakdown. No hidden costs, no surprises — ever.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">III</div>
+          <h3>Installation</h3>
+          <p>Our team arrives on time, works cleanly, and communicates daily. We treat your home as our own.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">IV</div>
+          <h3>Handover</h3>
+          <p>A thorough snagging check and full walkthrough before we call it complete. Your satisfaction is non-negotiable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Fully Insured
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Fixed Price Quotes
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Gas Safe Registered
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          2-Year Workmanship Guarantee
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          5★ Reviews
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="section-label reveal">Get In Touch</div>
+          <h2 class="reveal">Let's Build<br>Something <em>Beautiful</em></h2>
+          <p class="reveal">Ready to transform your space? Get in touch for a free, no-obligation consultation. We typically respond within 4 hours.</p>
+          <div class="contact-details">
+            <div class="contact-detail reveal">
+              <div class="contact-detail-icon">✆</div>
+              <div class="contact-detail-text">
+                <small>Call Us</small>
+                <span>020 7000 0000</span>
+              </div>
+            </div>
+            <div class="contact-detail reveal">
+              <div class="contact-detail-icon">✉</div>
+              <div class="contact-detail-text">
+                <small>Email</small>
+                <span>hello@meridianfitting.co.uk</span>
+              </div>
+            </div>
+            <div class="contact-detail reveal">
+              <div class="contact-detail-icon">◎</div>
+              <div class="contact-detail-text">
+                <small>Area Covered</small>
+                <span>London &amp; Home Counties</span>
+              </div>
+            </div>
+            <div class="contact-detail reveal">
+              <div class="contact-detail-icon">◷</div>
+              <div class="contact-detail-text">
+                <small>Hours</small>
+                <span>Mon–Sat: 8am – 6pm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-field">
+                <input type="text" id="fname" name="fname" placeholder="First Name" autocomplete="off" />
+                <label for="fname">First Name</label>
+              </div>
+              <div class="form-field">
+                <input type="text" id="lname" name="lname" placeholder="Last Name" autocomplete="off" />
+                <label for="lname">Last Name</label>
+              </div>
+            </div>
+            <div class="form-field">
+              <input type="email" id="email" name="email" placeholder="Email" autocomplete="off" />
+              <label for="email">Email Address</label>
+            </div>
+            <div class="form-field">
+              <input type="tel" id="phone" name="phone" placeholder="Phone" autocomplete="off" />
+              <label for="phone">Phone Number</label>
+            </div>
+            <div class="form-field">
+              <select id="service" name="service">
+                <option value="" disabled selected>Select a Service</option>
+                <option value="bathroom">Bathroom Fitting</option>
+                <option value="kitchen">Kitchen Installation</option>
+                <option value="wetroom">Wet Room / Tiling</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <textarea id="message" name="message" placeholder="Message"></textarea>
+              <label for="message">Tell Us About Your Project</label>
+            </div>
+            <button type="submit" class="form-submit">
+              <span>Send Enquiry →</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <span class="nav-logo">M E R I D I A N <em>&</em></span>
+            <p>London's trusted bathroom and kitchen fitting specialists. Independent, experienced, and fiercely proud of our work.</p>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Instagram">in</a>
+              <a href="#" class="social-link" aria-label="Facebook">f</a>
+              <a href="#" class="social-link" aria-label="Houzz">h</a>
+              <a href="#" class="social-link" aria-label="Checkatrade">✓</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Bathroom Fitting</a></li>
+              <li><a href="#services">Kitchen Installation</a></li>
+              <li><a href="#services">Wet Rooms</a></li>
+              <li><a href="#services">Tiling</a></li>
+              <li><a href="#services">Plumbing</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#testimonials">Reviews</a></li>
+              <li><a href="#process">Our Process</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Areas</h4>
+            <ul>
+              <li><a href="#contact">Central London</a></li>
+              <li><a href="#contact">North London</a></li>
+              <li><a href="#contact">South London</a></li>
+              <li><a href="#contact">West London</a></li>
+              <li><a href="#contact">Home Counties</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 Meridian Fitting Co. Ltd. All rights reserved. Registered in England &amp; Wales.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Bar -->
+  <div class="cookie-bar" id="cookieBar">
+    <p>We use cookies to improve your experience. By continuing you agree to our <a href="#" style="color:var(--gold)">cookie policy</a>.</p>
+    <button onclick="acceptCookies()">Accept</button>
+  </div>
+
+  <script>
+    // ─── GSAP SETUP ────────────────────────────────────────────────
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    // ─── PRELOADER ─────────────────────────────────────────────────
+    const preloader = document.getElementById('preloader');
+    const preloaderCount = document.getElementById('preloaderCount');
+    let count = 0;
+    const countInterval = setInterval(() => {
+      count += Math.floor(Math.random() * 8) + 3;
+      if (count >= 100) {
+        count = 100;
+        clearInterval(countInterval);
+        preloaderCount.textContent = '100%';
+        gsap.to(preloader, {
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.3,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            preloader.style.display = 'none';
+            initAnimations();
+          }
+        });
+      }
+      preloaderCount.textContent = count + '%';
+    }, 40);
+
+    // ─── NAV SCROLL ────────────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── HAMBURGER ─────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    let menuOpen = false;
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileNav.classList.toggle('open', menuOpen);
+      const spans = hamburger.querySelectorAll('span');
+      if (menuOpen) {
+        gsap.to(spans[0], { rotation: 45, y: 6, duration: 0.4 });
+        gsap.to(spans[1], { opacity: 0, duration: 0.2 });
+        gsap.to(spans[2], { rotation: -45, y: -6, duration: 0.4 });
+      } else {
+        gsap.to(spans[0], { rotation: 0, y: 0, duration: 0.4 });
+        gsap.to(spans[1], { opacity: 1, duration: 0.3 });
+        gsap.to(spans[2], { rotation: 0, y: 0, duration: 0.4 });
+      }
+    });
+    function closeMobileNav() {
+      menuOpen = false;
+      mobileNav.classList.remove('open');
+      const spans = hamburger.querySelectorAll('span');
+      gsap.to(spans[0], { rotation: 0, y: 0, duration: 0.4 });
+      gsap.to(spans[1], { opacity: 1, duration: 0.3 });
+      gsap.to(spans[2], { rotation: 0, y: 0, duration: 0.4 });
+    }
+
+    // ─── SMOOTH ANCHOR SCROLL ──────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          gsap.to(window, { scrollTo: { y: target, offsetY: 70 }, duration: 1.2, ease: 'power3.inOut' });
+        }
+      });
+    });
+
+    // ─── MAIN ANIMATIONS ──────────────────────────────────────────
+    function initAnimations() {
+      // Hero parallax
+      gsap.to('#heroBg', {
+        yPercent: 25,
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+
+      // Hero entrance
+      const heroTl = gsap.timeline({ delay: 0.2 });
+      heroTl
+        .from('#heroKicker', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' })
+        .from('#heroTitle', { opacity: 0, y: 50, duration: 1, ease: 'power3.out' }, '-=0.4')
+        .from('#heroSub', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+        .from('#heroActions', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+        .from('.hero-scroll', { opacity: 0, duration: 0.6 }, '-=0.3');
+
+      // Reveal elements
+      gsap.utils.toArray('.reveal').forEach(el => {
+        gsap.fromTo(el,
+          { opacity: 0, y: 50 },
+          { opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+          });
+      });
+
+      gsap.utils.toArray('.reveal-left').forEach(el => {
+        gsap.fromTo(el,
+          { opacity: 0, x: -60 },
+          { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+          });
+      });
+
+      gsap.utils.toArray('.reveal-right').forEach(el => {
+        gsap.fromTo(el,
+          { opacity: 0, x: 60 },
+          { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+          });
+      });
+
+      // Services stagger
+      gsap.from('.service-card', {
+        opacity: 0, y: 60, stagger: 0.15, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: '.services-grid', start: 'top 80%' }
+      });
+
+      // Gallery stagger
+      gsap.from('.gallery-item', {
+        opacity: 0, scale: 0.94, stagger: 0.1, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: '#galleryGrid', start: 'top 80%' }
+      });
+
+      // Steps stagger
+      gsap.from('.step', {
+        opacity: 0, y: 40, stagger: 0.2, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: '.process-steps', start: 'top 80%' }
+      });
+
+      // Stats
+      gsap.from('.stat-item', {
+        opacity: 0, y: 30, stagger: 0.15, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: '#stats', start: 'top 80%' }
+      });
+
+      // Testimonial entrance
+      gsap.from('#testiWrapper', {
+        opacity: 0, y: 40, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: '#testimonials', start: 'top 75%' }
+      });
+    }
+
+    // ─── STATS COUNTER ─────────────────────────────────────────────
+    function animateCounter(el, target, suffix) {
+      gsap.fromTo({ val: 0 }, { val: target }, {
+        duration: 2.5, ease: 'power2.out',
+        onUpdate: function() {
+          const v = Math.round(this.targets()[0].val);
+          el.innerHTML = v + (suffix || '');
+        }
+      });
+    }
+
+    ScrollTrigger.create({
+      trigger: '#stats',
+      start: 'top 75%',
+      once: true,
+      onEnter: () => {
+        const nums = document.querySelectorAll('.stat-num[data-target]');
+        nums.forEach(n => {
+          const target = parseInt(n.dataset.target);
+          const sfx = n.querySelector('.stat-suffix') ? n.querySelector('.stat-suffix').outerHTML : '';
+          const num = n.querySelector('.count-num') || n;
+          if (n.querySelector('.count-num')) {
+            animateCounter(n.querySelector('.count-num'), target, '');
+          } else {
+            const hasSuffix = n.innerHTML.includes('stat-suffix');
+            animateCounter(n, target, hasSuffix ? sfx : '');
+          }
+        });
+      }
+    });
+
+    // Re-do clean counter approach
+    ScrollTrigger.create({
+      trigger: '#stats',
+      start: 'top 75%',
+      once: true,
+      onEnter: () => {
+        document.querySelectorAll('[data-target]').forEach(el => {
+          const target = +el.dataset.target;
+          const isStar = el.classList.contains('count-num');
+          let start = { n: 0 };
+          gsap.to(start, {
+            n: target,
+            duration: isStar ? 1.5 : 2.5,
+            ease: 'power2.out',
+            onUpdate: function() {
+              el.textContent = Math.round(start.n);
+            }
+          });
+        });
+      }
+    });
+
+    // ─── BEFORE/AFTER SLIDER ───────────────────────────────────────
+    const baContainer = document.getElementById('baContainer');
+    const baHandle = document.getElementById('baHandle');
+    const baAfter = document.getElementById('baAfter');
+    let isDragging = false;
+
+    function setSliderPos(x) {
+      const rect = baContainer.getBoundingClientRect();
+      let pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+      baHandle.style.left = (pct * 100) + '%';
+      baAfter.style.clipPath = `inset(0 ${(1 - pct) * 100}% 0 0)`;
+    }
+
+    baHandle.addEventListener('mousedown', () => { isDragging = true; baHandle.classList.add('dragging'); });
+    baContainer.addEventListener('mousedown', e => { isDragging = true; baHandle.classList.add('dragging'); setSliderPos(e.clientX); });
+    window.addEventListener('mousemove', e => { if (isDragging) setSliderPos(e.clientX); });
+    window.addEventListener('mouseup', () => { isDragging = false; baHandle.classList.remove('dragging'); });
+
+    baHandle.addEventListener('touchstart', e => { isDragging = true; baHandle.classList.add('dragging'); }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      if (isDragging) setSliderPos(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchend', () => { isDragging = false; baHandle.classList.remove('dragging'); });
+
+    // Animate slider on scroll into view
+    ScrollTrigger.create({
+      trigger: '#baSlider',
+      start: 'top 75%',
+      once: true,
+      onEnter: () => {
+        let obj = { pct: 0.15 };
+        gsap.to(obj, {
+          pct: 0.5, duration: 1.8, ease: 'power2.inOut',
+          onUpdate: () => {
+            baHandle.style.left = (obj.pct * 100) + '%';
+            baAfter.style.clipPath = `inset(0 ${(1 - obj.pct) * 100}% 0 0)`;
+          }
+        });
+      }
+    });
+
+    // ─── GALLERY LIGHTBOX ──────────────────────────────────────────
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    let galleryImages = [];
+    let currentImg = 0;
+
+    document.querySelectorAll('.gallery-item').forEach((item, i) => {
+      galleryImages.push(item.querySelector('img').src);
+      item.addEventListener('click', () => openLightbox(i));
+    });
+
+    function openLightbox(i) {
+      currentImg = i;
+      lightboxImg.src = galleryImages[i];
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => {
+      currentImg = (currentImg - 1 + galleryImages.length) % galleryImages.length;
+      gsap.fromTo(lightboxImg, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 });
+      lightboxImg.src = galleryImages[currentImg];
+    });
+    document.getElementById('lightboxNext').addEventListener('click', () => {
+      currentImg = (currentImg + 1) % galleryImages.length;
+      gsap.fromTo(lightboxImg, { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.4 });
+      lightboxImg.src = galleryImages[currentImg];
+    });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+    });
+
+    // ─── GALLERY FILTERS ───────────────────────────────────────────
+    document.querySelectorAll('.gallery-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gallery-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach((item, i) => {
+          const show = filter === 'all' || item.dataset.category === filter;
+          gsap.to(item, { opacity: show ? 1 : 0.2, scale: show ? 1 : 0.96, duration: 0.5, delay: i * 0.05 });
+        });
+      });
+    });
+
+    // ─── TESTIMONIALS CAROUSEL ─────────────────────────────────────
+    const slides = document.querySelectorAll('.testi-slide');
+    const dotsContainer = document.getElementById('testiDots');
+    let currentTesti = 0;
+    let testiTimer;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goToTesti(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToTesti(n, dir = 1) {
+      const from = currentTesti;
+      slides[from].classList.remove('active');
+      currentTesti = (n + slides.length) % slides.length;
+      slides[currentTesti].classList.add('active');
+      gsap.fromTo(slides[currentTesti],
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+      );
+      document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === currentTesti));
+      resetTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(testiTimer);
+      testiTimer = setInterval(() => goToTesti(currentTesti + 1), 6000);
+    }
+
+    document.getElementById('testiPrev').addEventListener('click', () => goToTesti(currentTesti - 1, -1));
+    document.getElementById('testiNext').addEventListener('click', () => goToTesti(currentTesti + 1, 1));
+    resetTimer();
+
+    // ─── CONTACT FORM ──────────────────────────────────────────────
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      const origText = btn.innerHTML;
+      btn.innerHTML = '<span>Sending…</span>';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '<span>Message Sent ✓</span>';
+        btn.style.background = '#3a6b4a';
+        setTimeout(() => {
+          btn.innerHTML = origText;
+          btn.style.background = '';
+          btn.disabled = false;
+          e.target.reset();
+        }, 3000);
+      }, 1500);
+    }
+
+    // ─── COOKIE BAR ────────────────────────────────────────────────
+    const cookieBar = document.getElementById('cookieBar');
+    if (!localStorage.getItem('meridian_cookies')) {
+      setTimeout(() => cookieBar.classList.add('show'), 2500);
+    }
+    function acceptCookies() {
+      localStorage.setItem('meridian_cookies', '1');
+      cookieBar.classList.remove('show');
+    }
+
+    // ─── FOOTER REVEAL ─────────────────────────────────────────────
+    gsap.from('.footer-grid > *', {
+      opacity: 0, y: 30, stagger: 0.1, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: 'footer', start: 'top 85%' }
+    });
+
+    // ─── SECTION LABEL LINES ───────────────────────────────────────
+    gsap.utils.toArray('.section-label').forEach(el => {
+      gsap.from(el, {
+        opacity: 0, x: -20, duration: 0.8,
+        scrollTrigger: { trigger: el, start: 'top 90%' }
+      });
+    });
+  </script>
+</body>
+</html>
